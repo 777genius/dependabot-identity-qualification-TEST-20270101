@@ -1,0 +1,16 @@
+name: TEST Ruleset Token Read
+on: workflow_dispatch
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read ruleset field availability
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/rulesets/31025110" --jq '{enforcement, has_bypass_actors: has("bypass_actors")}'
